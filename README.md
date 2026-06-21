@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Voice Interview → Posts
 
-## Getting Started
+Talk it out, get posts that sound like you.
 
-First, run the development server:
+A warm AI host interviews you by **voice** for a few minutes, then turns what you
+said into ready-to-publish posts for **小红书 (Xiaohongshu), X, and LinkedIn** —
+plus matching cover images. Inspired by [mysay.ai](https://mysay.ai).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The idea: most people freeze at a blank page but talk easily. So start from a
+conversation, then refine.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 🎙️ **Real-time voice interview** — a podcast-host-style AI asks you good
+  questions, in any language (powered by the Gemini Live API, speech-to-speech).
+- ✍️ **Posts that sound like you** — clear, concise, with a human (not
+  AI-perfect) voice. Per-platform output language (小红书 → Chinese, X & LinkedIn
+  → English by default; each adjustable).
+- 🪄 **Edit + refine** — edit any post directly, or tell it what to change.
+- 🖼️ **Cover images** — per-platform sizes (小红书 3:4, X 16:9, LinkedIn 1.91:1),
+  AI-generated headline, exported as PNG. No image API cost.
+- 🔁 **Keep polishing over time** — every session is saved locally; come back to
+  continue talking (with context) or keep editing.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech
 
-## Learn More
+- [Next.js](https://nextjs.org) (App Router) + Tailwind CSS
+- [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api) for realtime
+  voice (`gemini-3.1-flash-live-preview`)
+- Gemini Flash (`gemini-3-flash-preview`) for writing posts & cover headlines
+- `html-to-image` for PNG export
+- Ephemeral tokens so the API key stays server-side, never in the browser
 
-To learn more about Next.js, take a look at the following resources:
+## Getting started
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Get a Gemini API key (free): https://aistudio.google.com/apikey
+2. Copy the env template and paste your key:
+   ```bash
+   cp .env.local.example .env.local
+   # then edit .env.local and set GEMINI_API_KEY=...
+   ```
+3. Install and run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+4. Open the printed URL in **Chrome with headphones**, click **Start talking**,
+   and allow the microphone.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> Your API key lives only in `.env.local` (gitignored) and is used server-side
+> to mint short-lived tokens. It is never shipped to the browser or committed.
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- The free Gemini tier has low rate limits; the app auto-retries on a per-minute
+  limit. For heavy use, enable billing on your Google project.
+- Best in Chrome. Mobile isn't supported yet (iOS Safari audio quirks).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT — see [LICENSE](./LICENSE).
